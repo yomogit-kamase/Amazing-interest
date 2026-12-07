@@ -288,6 +288,10 @@ p, li, figcaption, label, summary { overflow-wrap: break-word; }
 .product-output > span { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; }
 .product-output strong { display: block; color: var(--navy); font-size: 14px; line-height: 1.8; }
 .product-scope { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+.product-document { margin-top: 18px; }
+.product-document a { display: block; color: var(--violet); font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
+.product-document a > span { display: block; margin-top: 4px; font-size: 11px; font-weight: 400; }
+.product-document p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .product-body .button { width: 100%; min-height: 48px; margin-top: 22px; padding: 12px 10px; gap: 10px; background: #fff; border-color: #bcb0ce; color: var(--violet); font-size: 14px; letter-spacing: 0; }
 .product-body .button:hover { background: var(--violet-pale); }
 .subsidy-menu { display: grid; grid-template-columns: .8fr 1.5fr; gap: 40px; margin-top: 40px; padding: 34px; border: 1px solid #dedbe5; border-radius: 6px; background: #fff; }
