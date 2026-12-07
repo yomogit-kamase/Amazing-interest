@@ -1,12 +1,13 @@
 "use strict";
 
-// Carry the chosen offer into the existing inquiry form without overwriting a draft.
+// Select the offer in the inquiry form while preserving the user's message.
 document.querySelectorAll(".product-inquiry[data-product]").forEach((link) => {
   link.addEventListener("click", () => {
-    const message = document.querySelector('#contact-form textarea[name="message"]');
-    if (message && !message.value.trim()) {
-      message.value = `${link.dataset.product}について相談したいです。`;
-      message.dispatchEvent(new Event("input", { bubbles: true }));
+    const inquiryType = document.querySelector('#contact-form select[name="inquiry_type"]');
+    if (inquiryType) {
+      inquiryType.value = link.dataset.product.startsWith("4商品セットパック")
+        ? "4商品セットパック" : link.dataset.product;
+      inquiryType.dispatchEvent(new Event("change", { bubbles: true }));
     }
   });
 });
