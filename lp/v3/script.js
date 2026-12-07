@@ -1,5 +1,16 @@
 "use strict";
 
+// Carry the chosen offer into the existing inquiry form without overwriting a draft.
+document.querySelectorAll(".product-inquiry[data-product]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const message = document.querySelector('#contact-form textarea[name="message"]');
+    if (message && !message.value.trim()) {
+      message.value = `${link.dataset.product}について相談したいです。`;
+      message.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+});
+
 (() => {
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#main-nav");
