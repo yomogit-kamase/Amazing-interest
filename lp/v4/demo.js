@@ -4,7 +4,7 @@
 (() => {
   // One shared brochure for every product; individual product PDFs are not published.
   const documents = {
-    catalog: { title: "商品案内・担当者紹介", file: "adviola-services.pdf", description: "4商品セットパック、各商品（映像・定期健診・IT診断・補助金）、担当者の専門性を1冊にまとめた総合案内です（PDF・7ページ）。" },
+    catalog: { title: "商品案内・担当者紹介", file: "adviola-services-v1.pdf", description: "4商品セットパック、各商品（映像・定期健診・IT診断・補助金）、担当者の専門性を1冊にまとめた総合案内です（PDF・7ページ）。" },
   };
   const storageKey = "adviola-v4-demo";
   const query = new URLSearchParams(location.search);
