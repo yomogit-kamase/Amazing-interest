@@ -1,6 +1,7 @@
 # Publish only the reviewed landing page and deployment configuration.
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/.github/
 /.github/*
@@ -27,6 +28,8 @@
 !/lp/v2/**
 !/lp/v3/
 !/lp/v3/**
+!/lp/v4/
+!/lp/v4/**
 !/server/
 /server/*
 !/server/materials_server.py

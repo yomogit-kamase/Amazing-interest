@@ -6,6 +6,18 @@
 
 公開URL: https://yomogit-kamase.github.io/Amazing-interest/
 
+## v4 確認用デモ
+
+- LP: https://yomogit-kamase.github.io/Amazing-interest/v4/
+- 画面・PDFの確認用一覧: https://yomogit-kamase.github.io/Amazing-interest/v4/test-pages.html
+- 総合案内PDF: https://yomogit-kamase.github.io/Amazing-interest/v4/pdfs/adviola-services.pdf
+
+`lp/v4/` は静的な確認用サイトです。問い合わせ／資料請求の入力から完了画面、HTMLメールのプレビュー、PDF閲覧まで確認できます。実際の問い合わせ受付・メール送信・API呼び出しは行いません。入力値は同じタブの `sessionStorage` に保持し、画面遷移のURLには個人情報を含めません。1時間経過した値は画面で利用せず、タブを閉じるとブラウザにより破棄されます。直接URLを開くと架空のサンプル情報を表示します。
+
+確認用PDFは依頼に基づき `lp/v4/pdfs/` に配置し、登録不要の直接URLでも公開しています（v3の登録APIによる配布とは別のデモです）。PDF内のURL・QRコードはダミーのままです。`noindex` はアクセス制限ではありません。
+
+ローカル確認: `python -m http.server 8767 --directory lp` を起動し、`http://localhost:8767/v4/` を開きます。
+
 ## 構成
 
 - `lp/index.html`: ページの内容

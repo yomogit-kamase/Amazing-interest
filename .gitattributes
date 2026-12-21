@@ -1,0 +1,2 @@
+# Keep print-ready PDF bytes intact across Windows checkouts and Pages deploys.
+*.pdf binary
