@@ -12,10 +12,11 @@
 - 画面・PDFの確認用一覧: https://yomogit-kamase.github.io/Amazing-interest/v4/test-pages.html
 - 総合案内PDF v1（共通デザイン・LPで使用）: https://yomogit-kamase.github.io/Amazing-interest/v4/pdfs/adviola-services-v1.pdf
 - 総合案内PDF v2（相良さん・小澤さんの元資料ページを反映した別案）: https://yomogit-kamase.github.io/Amazing-interest/v4/pdfs/adviola-services-v2.pdf
+- 総合案内PDF v3（v2をベースに文字のフォントをNoto Sans JPにそろえた別案）: https://yomogit-kamase.github.io/Amazing-interest/v4/pdfs/adviola-services-v3.pdf
 
 `lp/v4/` は静的な確認用サイトです。問い合わせ／資料請求の入力から完了画面、HTMLメールのプレビュー、PDF閲覧まで確認できます。実際の問い合わせ受付・メール送信・API呼び出しは行いません。入力値は同じタブの `sessionStorage` に保持し、画面遷移のURLには個人情報を含めません。1時間経過した値は画面で利用せず、タブを閉じるとブラウザにより破棄されます。直接URLを開くと架空のサンプル情報を表示します。
 
-紹介資料は総合案内1ファイル（`lp/v4/pdfs/adviola-services-v1.pdf`）を全商品で共通に使い、登録不要の直接URLでも公開しています。商品ごとの個別PDFは公開しません（v3の登録APIによる配布とは別のデモです）。PDF内のURL・QRコードはダミーのままです。`noindex` はアクセス制限ではありません。
+紹介資料は総合案内1ファイル（`lp/v4/pdfs/adviola-services-v1.pdf`）を全商品で共通に使い、登録不要の直接URLでも公開しています。商品ごとの個別PDFは公開しません（v3の登録APIによる配布とは別のデモです）。PDFにはお問い合わせ窓口・URL・QRコードを載せていません（資料請求後に届く資料のため）。`noindex` はアクセス制限ではありません。
 
 ローカル確認: `python -m http.server 8767 --directory lp` を起動し、`http://localhost:8767/v4/` を開きます。
 
