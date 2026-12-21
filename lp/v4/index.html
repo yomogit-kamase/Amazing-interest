@@ -9,10 +9,10 @@
   <title>【確認用 v4】A＆I ADVIOLA｜あなたの会社の“すごい”を、選ばれる理由に変える。</title>
   <link rel="icon" href="assets/logo.webp" type="image/webp">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="styles.css?v=adviola-v4-r1">
-  <link rel="stylesheet" href="demo.css?v=1">
-  <script src="demo.js?v=1" defer></script>
-  <script src="script.js?v=adviola-v4-r1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=adviola-v4-r2">
+  <link rel="stylesheet" href="demo.css?v=2">
+  <script src="demo.js?v=2" defer></script>
+  <script src="script.js?v=adviola-v4-r2" defer></script>
 </head>
 <body>
   <aside class="demo-banner" aria-label="デモのご案内"><span><strong>DEMO / v4</strong> 確認用サイト・メールは送信されません</span><a href="test-pages.html">確認用ページ一覧 →</a></aside>
@@ -204,7 +204,7 @@
               <p class="product-description">会社の強みをヒアリングし、伝えるポイントを整理。AI生成動画を活用して、短時間で魅力が伝わる映像にします。</p>
               <ul class="product-features"><li>営業・採用・展示会・Webで使える</li><li>会社の特徴を短時間で紹介できる</li></ul>
               <div class="product-output"><span>納品物</span><strong>約3分の会社プロモーション映像</strong></div>
-              <div class="product-document"><a href="#materials" data-material="video">会社プロモーション映像の紹介資料 <span>登録して資料を受け取る →</span></a></div>
+              <div class="product-document"><a href="#contact" data-material="video">会社プロモーション映像の紹介資料 <span>登録して資料を受け取る →</span></a></div>
               <a class="button product-inquiry" href="#contact" data-product="会社プロモーション映像">動画制作について相談する <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -219,7 +219,7 @@
               <p class="product-description">中小企業診断士が決算書2期分を比較。利益・資金・借入の状況を整理し、経営判断に役立つレポートにまとめます。</p>
               <ul class="product-features"><li>利益やお金の変化を見える化</li><li>30分の結果説明で疑問を確認</li></ul>
               <div class="product-output"><span>納品物・サービス</span><strong>経営健診レポート ＋ 30分の結果説明</strong></div>
-              <div class="product-document"><a href="#materials" data-material="management">会社の定期健診の紹介資料 <span>登録して資料を受け取る →</span></a></div>
+              <div class="product-document"><a href="#contact" data-material="management">会社の定期健診の紹介資料 <span>登録して資料を受け取る →</span></a></div>
               <a class="button product-inquiry" href="#contact" data-product="会社の定期健診">経営の健診について相談する <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -263,19 +263,19 @@
 
     <section class="section materials" id="materials" aria-labelledby="materials-title">
       <div class="container materials-layout">
-        <div><p class="eyebrow">サービス紹介資料</p><h2 id="materials-title">詳しい内容を、<br>資料でじっくり。</h2><p>サービス内容やご利用の流れをまとめたPDFをご用意しています。必要事項を入力すると、完了画面・ご案内メールを経て、資料をご覧いただけます。</p></div>
-        <div class="contact-panel">
-          <p class="prototype-note"><strong>資料請求デモ</strong><br>入力内容は外部へ送信されません。テスト用の情報でお試しください。</p>
-          <form id="materials-form">
-            <label>ご希望の資料 <span>必須</span><select name="material" required><option value="">選択してください</option><option value="catalog">商品案内・担当者紹介</option><option value="pack">4商品セットパック</option><option value="video">会社プロモーション映像</option><option value="management">会社の定期健診</option><option value="technology">Webサイト・ITの簡易診断</option><option value="subsidy">補助金相談・申請支援</option></select></label>
-            <label>会社名 <span>必須</span><input name="company" autocomplete="organization" maxlength="150" required></label>
-            <label>お名前 <span>必須</span><input name="name" autocomplete="name" maxlength="100" required></label>
-            <label>メールアドレス <span>必須</span><input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-            <p class="materials-privacy">登録情報は、資料の提供・本件に関するご連絡のために使用します。</p>
-            <label class="consent-label"><input type="checkbox" name="consent" required><span>上記の登録情報の取り扱いに同意します。</span></label>
-            <button class="button form-submit" type="submit">資料を請求する（デモ） <span aria-hidden="true">→</span></button>
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </form>
+        <div><p class="eyebrow">サービス紹介資料</p><h2 id="materials-title">詳しい内容を、<br>資料でじっくり。</h2><p>サービス内容やご利用の流れをまとめたPDFをご用意しています。ページ下のフォームで「資料がほしい」を選んでご登録いただくと、ご案内メールから資料をご覧いただけます。</p></div>
+        <div class="materials-card">
+          <p class="materials-card-title">ご用意している資料</p>
+          <ul class="materials-list">
+            <li>商品案内・担当者紹介（総合案内）</li>
+            <li>4商品セットパック</li>
+            <li>会社プロモーション映像</li>
+            <li>会社の定期健診</li>
+            <li>Webサイト・ITの簡易診断</li>
+            <li>補助金相談・申請支援</li>
+          </ul>
+          <a class="button materials-cta" href="#contact" data-material="catalog">資料を請求する <span aria-hidden="true">→</span></a>
+          <p class="materials-card-note">お問い合わせと同じフォームで、ご希望の資料を選べます。</p>
         </div>
       </div>
     </section>
@@ -377,14 +377,22 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact-layout">
         <div class="contact-copy">
-          <p class="eyebrow">まずは、お話をお聞かせください</p>
+          <p class="eyebrow">お問い合わせ・資料請求</p>
           <p class="contact-free">初回相談 無料</p>
           <h2 id="contact-title">御社の“すごい”を、<br>一緒に見つけませんか。</h2>
           <p>全国からご相談いただけます。まだ整理できていない状態でも構いません。無理な勧誘は行いません。</p>
         </div>
         <div class="contact-panel">
-          <p class="prototype-note"><strong>お問い合わせデモ</strong><br>テスト用の情報でお試しください。入力後は送信完了画面へ進みます。実際の送信は行いません。</p>
+          <p class="prototype-note"><strong>お問い合わせ・資料請求デモ</strong><br>テスト用の情報でお試しください。入力後は送信完了画面へ進みます。実際の送信は行いません。</p>
           <form id="contact-form" novalidate>
+            <fieldset class="form-purpose">
+              <legend>ご用件 <span>必須</span></legend>
+              <div class="purpose-options">
+                <label><input type="radio" name="purpose" value="contact" checked><span>相談・問い合わせをしたい</span></label>
+                <label><input type="radio" name="purpose" value="materials"><span>資料がほしい</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="purpose-group" data-purpose="contact">
             <label>お問い合わせ種別 <span>必須</span>
               <select name="inquiry_type" required>
                 <option value="">選択してください</option>
@@ -397,13 +405,23 @@
                 <option value="その他・まずは相談したい">その他・まずは相談したい</option>
               </select>
             </label>
-            <label>会社名 <span>必須</span><input type="text" name="company" autocomplete="organization" required></label>
+            </fieldset>
+            <fieldset class="purpose-group" data-purpose="materials" hidden disabled>
+              <label>ご希望の資料 <span>必須</span><select name="material" required><option value="">選択してください</option><option value="catalog">商品案内・担当者紹介</option><option value="pack">4商品セットパック</option><option value="video">会社プロモーション映像</option><option value="management">会社の定期健診</option><option value="technology">Webサイト・ITの簡易診断</option><option value="subsidy">補助金相談・申請支援</option></select></label>
+            </fieldset>
+            <label>会社名 <span>必須</span><input type="text" name="company" autocomplete="organization" maxlength="150" required></label>
             <div class="form-row">
-              <label>お名前 <span>必須</span><input type="text" name="name" autocomplete="name" required></label>
-              <label>メールアドレス <span>必須</span><input type="email" name="email" autocomplete="email" required></label>
+              <label>お名前 <span>必須</span><input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+              <label>メールアドレス <span>必須</span><input type="email" name="email" autocomplete="email" maxlength="254" required></label>
             </div>
-            <label>ご相談内容 <small>任意</small><textarea name="message" rows="5" placeholder="例：自社の強みを営業や採用でうまく伝えられていない"></textarea></label>
-            <button class="button form-submit" type="submit">問い合わせを送信する（デモ） <span aria-hidden="true">→</span></button>
+            <fieldset class="purpose-group" data-purpose="contact">
+              <label>ご相談内容 <small>任意</small><textarea name="message" rows="5" placeholder="例：自社の強みを営業や採用でうまく伝えられていない"></textarea></label>
+            </fieldset>
+            <fieldset class="purpose-group" data-purpose="materials" hidden disabled>
+              <p class="materials-privacy">登録情報は、資料の提供・本件に関するご連絡のために使用します。</p>
+              <label class="consent-label"><input type="checkbox" name="consent" required><span>上記の登録情報の取り扱いに同意します。</span></label>
+            </fieldset>
+            <button class="button form-submit" type="submit"><span data-submit-label>問い合わせを送信する（デモ）</span> <span aria-hidden="true">→</span></button>
             <p class="form-status" role="status"></p>
           </form>
         </div>

@@ -33,14 +33,7 @@
     target.search = new URLSearchParams({ flow, material, ...(saved ? { preview: "submitted" } : {}) });
     location.assign(target.href);
   }
-  window.AdviolaDemo = { submit };
-  const materialsForm = document.querySelector("#materials-form");
-  materialsForm?.addEventListener("submit", event => { event.preventDefault(); submit(materialsForm, "materials"); });
-  document.querySelectorAll("[data-material]").forEach(link => {
-    link.addEventListener("click", () => {
-      if (materialsForm) materialsForm.elements.material.value = allowedMaterial(link.dataset.material);
-    });
-  });
+  window.AdviolaDemo = { submit, allowedMaterial };
 
   // Direct URLs show fictional sample data. Submitted values are kept in this tab only.
   let saved = null;

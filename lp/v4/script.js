@@ -1,16 +1,39 @@
 "use strict";
 
-// v4 forms use the static demo flow in demo.js.
+// v4 has one form for both inquiries and brochure requests; it uses the static demo flow in demo.js.
+const contactForm = document.querySelector("#contact-form");
+const submitLabel = contactForm.querySelector("[data-submit-label]");
+
+// Show only the fields for the chosen purpose. Disabled fieldsets are skipped by validation and FormData.
+function setPurpose(purpose) {
+  const next = purpose === "materials" ? "materials" : "contact";
+  contactForm.querySelector(`input[name="purpose"][value="${next}"]`).checked = true;
+  contactForm.querySelectorAll(".purpose-group").forEach((group) => {
+    const active = group.dataset.purpose === next;
+    group.hidden = !active;
+    group.disabled = !active;
+  });
+  submitLabel.textContent = next === "materials" ? "資料を請求する（デモ）" : "問い合わせを送信する（デモ）";
+}
+contactForm.querySelectorAll('input[name="purpose"]').forEach((radio) => {
+  radio.addEventListener("change", () => setPurpose(radio.value));
+});
+setPurpose(new URLSearchParams(location.search).get("purpose"));
 
 // Select the offer in the inquiry form while preserving the user's message.
 document.querySelectorAll(".product-inquiry[data-product]").forEach((link) => {
   link.addEventListener("click", () => {
-    const inquiryType = document.querySelector('#contact-form select[name="inquiry_type"]');
-    if (inquiryType) {
-      inquiryType.value = link.dataset.product.startsWith("4商品セットパック")
-        ? "4商品セットパック" : link.dataset.product;
-      inquiryType.dispatchEvent(new Event("change", { bubbles: true }));
-    }
+    setPurpose("contact");
+    contactForm.elements.inquiry_type.value = link.dataset.product.startsWith("4商品セットパック")
+      ? "4商品セットパック" : link.dataset.product;
+  });
+});
+
+// Brochure links open the same form with the requested document selected.
+document.querySelectorAll("[data-material]").forEach((link) => {
+  link.addEventListener("click", () => {
+    setPurpose("materials");
+    contactForm.elements.material.value = window.AdviolaDemo.allowedMaterial(link.dataset.material);
   });
 });
 
@@ -88,11 +111,10 @@ document.querySelectorAll(".product-inquiry[data-product]").forEach((link) => {
   }
   start();
 
-  const form = document.querySelector("#contact-form");
-  form.addEventListener("submit", (event) => {
+  contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
-    window.AdviolaDemo.submit(form, "contact");
+    if (!contactForm.reportValidity()) return;
+    window.AdviolaDemo.submit(contactForm, contactForm.elements.purpose.value === "materials" ? "materials" : "contact");
   });
 
   const contact = document.querySelector("#contact");
