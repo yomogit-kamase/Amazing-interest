@@ -29,11 +29,10 @@ document.querySelectorAll(".product-inquiry[data-product]").forEach((link) => {
   });
 });
 
-// Brochure links open the same form with the requested document selected.
+// Brochure links open the same form for the shared brochure.
 document.querySelectorAll("[data-material]").forEach((link) => {
   link.addEventListener("click", () => {
     setPurpose("materials");
-    contactForm.elements.material.value = window.AdviolaDemo.allowedMaterial(link.dataset.material);
   });
 });
 

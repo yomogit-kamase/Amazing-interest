@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css?v=adviola-v4-r2">
   <link rel="stylesheet" href="demo.css?v=2">
-  <script src="demo.js?v=2" defer></script>
-  <script src="script.js?v=adviola-v4-r2" defer></script>
+  <script src="demo.js?v=3" defer></script>
+  <script src="script.js?v=adviola-v4-r3" defer></script>
 </head>
 <body>
   <aside class="demo-banner" aria-label="デモのご案内"><span><strong>DEMO / v4</strong> 確認用サイト・メールは送信されません</span><a href="test-pages.html">確認用ページ一覧 →</a></aside>
@@ -204,7 +204,7 @@
               <p class="product-description">会社の強みをヒアリングし、伝えるポイントを整理。AI生成動画を活用して、短時間で魅力が伝わる映像にします。</p>
               <ul class="product-features"><li>営業・採用・展示会・Webで使える</li><li>会社の特徴を短時間で紹介できる</li></ul>
               <div class="product-output"><span>納品物</span><strong>約3分の会社プロモーション映像</strong></div>
-              <div class="product-document"><a href="#contact" data-material="video">会社プロモーション映像の紹介資料 <span>登録して資料を受け取る →</span></a></div>
+              <div class="product-document"><a href="#contact" data-material="catalog">サービス紹介資料（全商品を1冊に） <span>登録して資料を受け取る →</span></a></div>
               <a class="button product-inquiry" href="#contact" data-product="会社プロモーション映像">動画制作について相談する <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -219,7 +219,7 @@
               <p class="product-description">中小企業診断士が決算書2期分を比較。利益・資金・借入の状況を整理し、経営判断に役立つレポートにまとめます。</p>
               <ul class="product-features"><li>利益やお金の変化を見える化</li><li>30分の結果説明で疑問を確認</li></ul>
               <div class="product-output"><span>納品物・サービス</span><strong>経営健診レポート ＋ 30分の結果説明</strong></div>
-              <div class="product-document"><a href="#contact" data-material="management">会社の定期健診の紹介資料 <span>登録して資料を受け取る →</span></a></div>
+              <div class="product-document"><a href="#contact" data-material="catalog">サービス紹介資料（全商品を1冊に） <span>登録して資料を受け取る →</span></a></div>
               <a class="button product-inquiry" href="#contact" data-product="会社の定期健診">経営の健診について相談する <span aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -263,19 +263,19 @@
 
     <section class="section materials" id="materials" aria-labelledby="materials-title">
       <div class="container materials-layout">
-        <div><p class="eyebrow">サービス紹介資料</p><h2 id="materials-title">詳しい内容を、<br>資料でじっくり。</h2><p>サービス内容やご利用の流れをまとめたPDFをご用意しています。ページ下のフォームで「資料がほしい」を選んでご登録いただくと、ご案内メールから資料をご覧いただけます。</p></div>
+        <div><p class="eyebrow">サービス紹介資料</p><h2 id="materials-title">詳しい内容を、<br>資料でじっくり。</h2><p>全商品のサービス内容・料金・ご利用の流れと担当者紹介を、1冊のPDFにまとめています。ページ下のフォームで「資料がほしい」を選んでご登録いただくと、ご案内メールから資料をご覧いただけます。</p></div>
         <div class="materials-card">
-          <p class="materials-card-title">ご用意している資料</p>
+          <p class="materials-card-title">資料に掲載している内容</p>
           <ul class="materials-list">
-            <li>商品案内・担当者紹介（総合案内）</li>
             <li>4商品セットパック</li>
             <li>会社プロモーション映像</li>
             <li>会社の定期健診</li>
             <li>Webサイト・ITの簡易診断</li>
             <li>補助金相談・申請支援</li>
+            <li>ご支援する3人の専門家</li>
           </ul>
           <a class="button materials-cta" href="#contact" data-material="catalog">資料を請求する <span aria-hidden="true">→</span></a>
-          <p class="materials-card-note">お問い合わせと同じフォームで、ご希望の資料を選べます。</p>
+          <p class="materials-card-note">全商品と担当者紹介をまとめた1冊（PDF・7ページ）をお届けします。</p>
         </div>
       </div>
     </section>
@@ -405,9 +405,6 @@
                 <option value="その他・まずは相談したい">その他・まずは相談したい</option>
               </select>
             </label>
-            </fieldset>
-            <fieldset class="purpose-group" data-purpose="materials" hidden disabled>
-              <label>ご希望の資料 <span>必須</span><select name="material" required><option value="">選択してください</option><option value="catalog">商品案内・担当者紹介</option><option value="pack">4商品セットパック</option><option value="video">会社プロモーション映像</option><option value="management">会社の定期健診</option><option value="technology">Webサイト・ITの簡易診断</option><option value="subsidy">補助金相談・申請支援</option></select></label>
             </fieldset>
             <label>会社名 <span>必須</span><input type="text" name="company" autocomplete="organization" maxlength="150" required></label>
             <div class="form-row">

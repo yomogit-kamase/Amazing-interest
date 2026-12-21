@@ -2,13 +2,9 @@
 
 // This static review flow never submits a request or sends email.
 (() => {
+  // One shared brochure for every product; individual product PDFs are not published.
   const documents = {
-    catalog: { title: "商品案内・担当者紹介", file: "adviola-services.pdf", description: "4商品セットパックと各社のサービス、担当者の専門性をまとめた総合案内です。" },
-    pack: { title: "4商品セットパック", file: "adviola-pack.pdf", description: "映像・経営・IT・補助金相談をまとめたセットパックのご案内です。" },
-    video: { title: "会社プロモーション映像", file: "company-promotion.pdf", description: "会社の強みを伝える、約3分のプロモーション映像のご案内です。別サービスの参考情報も含みます。" },
-    management: { title: "会社の定期健診", file: "company-checkup.pdf", description: "決算書から利益・資金・借入の状況を整理し、経営判断に役立てる定期健診のご案内です。" },
-    technology: { title: "Webサイト・ITの簡易診断", file: "company-it-diagnosis.pdf", description: "現状・課題・対応の優先順位・改善案を診断レポートにまとめます。改善の実施は別途見積です。" },
-    subsidy: { title: "補助金相談・申請支援", file: "subsidy-support.pdf", description: "パックに含まれる補助金相談と、別途ご依頼いただく申請支援をご案内します。" },
+    catalog: { title: "商品案内・担当者紹介", file: "adviola-services.pdf", description: "4商品セットパック、各商品（映像・定期健診・IT診断・補助金）、担当者の専門性を1冊にまとめた総合案内です（PDF・7ページ）。" },
   };
   const storageKey = "adviola-v4-demo";
   const query = new URLSearchParams(location.search);
@@ -16,15 +12,11 @@
   const allowedFlow = value => value === "materials" ? "materials" : "contact";
   const safeString = (value, fallback, limit = 250) => typeof value === "string" && value.trim() ? value.slice(0, limit) : fallback;
   const sample = { company: "株式会社サンプル", name: "山田 太郎", email: "demo@example.com", subject: "4商品セットパック" };
-  const productMaterials = {
-    "4商品セットパック": "catalog", "会社プロモーション映像": "video", "会社の定期健診": "management",
-    "Webサイト・ITの簡易診断": "technology", "補助金の相談": "subsidy", "補助金申請支援": "subsidy",
-  };
 
   function submit(form, flow) {
     if (!form.reportValidity()) return;
     const values = Object.fromEntries(new FormData(form));
-    const material = flow === "materials" ? allowedMaterial(values.material) : allowedMaterial(productMaterials[values.inquiry_type]);
+    const material = "catalog";
     const subject = flow === "materials" ? documents[material].title : values.inquiry_type;
     const record = { company: values.company, name: values.name, email: values.email, subject, material, flow, createdAt: Date.now() };
     let saved = false;
@@ -33,7 +25,7 @@
     target.search = new URLSearchParams({ flow, material, ...(saved ? { preview: "submitted" } : {}) });
     location.assign(target.href);
   }
-  window.AdviolaDemo = { submit, allowedMaterial };
+  window.AdviolaDemo = { submit };
 
   // Direct URLs show fictional sample data. Submitted values are kept in this tab only.
   let saved = null;
