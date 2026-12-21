@@ -450,3 +450,12 @@ p, li, figcaption, label, summary { overflow-wrap: break-word; }
   .materials-card { padding: 26px 20px; }
   .purpose-options { grid-template-columns: 1fr; }
 }
+
+/* Four single products in brochure order (video, checkup, subsidy, IT): two rows of two cards */
+.product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.product-subsidy .product-top { background: #e9f1ec; border-color: #4f7d62; }
+.product-subsidy .product-category { color: #3c5e4a; }
+.product-output .subsidy-fee { width: 104px; margin: 6px 0; }
+.product-scope .product-inquiry { display: block; margin-top: 8px; color: var(--violet); font-size: 13px; font-weight: 700; text-underline-offset: 4px; }
+@media (min-width: 821px) and (max-width: 1060px) { .product-description { min-height: 0; } .product-category { min-height: 0; } }
+@media (max-width: 820px) { .product-grid { grid-template-columns: 1fr; } }
