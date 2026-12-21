@@ -1,5 +1,70 @@
 "use strict";
 
+// Registration is served by a separate API in production and the preview server locally.
+(() => {
+  const form = document.querySelector('#materials-form');
+  if (!form) return;
+  const status = form.querySelector('.form-status');
+  const result = form.querySelector('.materials-result');
+  const button = form.querySelector('button[type="submit"]');
+  const configured = document.querySelector('meta[name="materials-api"]')?.content.trim();
+  const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const endpoint = configured || (local ? location.origin + '/api' : '');
+  document.querySelectorAll('[data-material]').forEach(link => {
+    link.addEventListener('click', () => {
+      form.elements.material.value = link.dataset.material;
+      result.hidden = true;
+      result.querySelector('a').removeAttribute('href');
+      status.textContent = '';
+    });
+  });
+  form.addEventListener('change', () => {
+    result.hidden = true;
+    result.querySelector('a').removeAttribute('href');
+    status.textContent = '';
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    result.hidden = true;
+    result.querySelector('a').removeAttribute('href');
+    if (!form.reportValidity()) return;
+    if (!endpoint) {
+      status.textContent = '現在、資料の登録受付を準備中です。下のお問い合わせフォームからご相談ください。';
+      return;
+    }
+    button.disabled = true;
+    status.textContent = '登録内容を確認しています…';
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      data.consent = form.elements.consent.checked;
+      const response = await fetch(endpoint.replace(/\/$/, '') + '/material-registrations', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data), signal: AbortSignal.timeout(20000),
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || '登録できませんでした。時間をおいてお試しください。');
+      // Only accept token links on the registration API's own origin.
+      const download = new URL(payload.download_path, endpoint);
+      if (download.origin !== new URL(endpoint).origin || !download.pathname.startsWith('/api/downloads/')) {
+        throw new Error('資料のリンクを確認できませんでした。');
+      }
+      result.querySelector('a').href = download.href;
+      result.hidden = false;
+      status.textContent = 'ご登録ありがとうございます。下のボタンから資料をお受け取りください。';
+      form.reset();
+      result.querySelector('a').focus({ preventScroll: true });
+    } catch (error) {
+      status.textContent = error.name === 'TimeoutError'
+        ? '接続に時間がかかっています。時間をおいて再度お試しください。'
+        : error instanceof TypeError
+          ? '受付に接続できませんでした。時間をおいて再度お試しください。'
+          : error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+
 // Select the offer in the inquiry form while preserving the user's message.
 document.querySelectorAll(".product-inquiry[data-product]").forEach((link) => {
   link.addEventListener("click", () => {

@@ -27,3 +27,7 @@
 !/lp/v2/**
 !/lp/v3/
 !/lp/v3/**
+!/server/
+/server/*
+!/server/materials_server.py
+!/server/README.md
